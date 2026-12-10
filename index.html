@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentFlow | Gestor de vida académica</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <aside class="barra-lateral" id="barraLateral">
+        <div class="marca">
+            <div class="logo">SF</div>
+            <div><h2>StudentFlow</h2><p>Gestor de vida académica</p></div>
+        </div>
+
+        <div class="grupo-menu">
+            <span class="titulo-menu">MENÚ PRINCIPAL</span>
+            <button class="opcion-menu activa" onclick="cambiarSeccion('materias', this)">
+                <span class="icono-menu">▦</span> Materias
+            </button>
+            <button class="opcion-menu" onclick="cambiarSeccion('tareas', this)">
+                <span class="icono-menu">☑</span> Tareas
+            </button>
+            <button class="opcion-menu" onclick="cambiarSeccion('calendario', this)">
+                <span class="icono-menu">▣</span> Calendario
+            </button>
+        </div>
+
+        <div class="nota-lateral">
+            <div class="nota-icono">✦</div>
+            <strong>Organiza tu semestre</strong>
+            <p>Ten tus materias y entregas en un solo lugar.</p>
+        </div>
+        <div class="pie-lateral">STUDENTFLOW · 2026</div>
+    </aside>
+
+    <div class="contenido">
+        <header class="barra-superior">
+            <button class="menu-movil" onclick="mostrarMenu()">☰</button>
+            <div class="buscador">
+                <span>⌕</span>
+                <input type="text" id="busquedaGeneral" placeholder="Buscar tareas, materias o eventos..." onkeyup="buscarGeneral()">
+            </div>
+            <div class="usuario">
+                <div class="avatar">E</div>
+                <div><strong>Estudiante</strong><small>Mi espacio académico</small></div>
+            </div>
+        </header>
+
+        <main>
+            <section id="seccion-materias" class="seccion">
+                <div class="encabezado-seccion">
+                    <div>
+                        <p class="sobretitulo">ORGANIZACIÓN ACADÉMICA</p>
+                        <h1>Materias</h1>
+                        <p class="descripcion">Organiza tus asignaturas y asígnales un color.</p>
+                    </div>
+                    <button class="boton-principal" onclick="mostrarFormularioMateria()">＋ Nueva materia</button>
+                </div>
+
+                <div class="tarjeta formulario-tarjeta" id="formularioMateria">
+                    <div class="titulo-tarjeta">
+                        <div><h2 id="tituloFormularioMateria">Nueva materia</h2><p>Completa la información de tu asignatura.</p></div>
+                        <span class="etiqueta-estado">Modo crear</span>
+                    </div>
+                    <div class="form-grid">
+                        <label>Nombre de la materia
+                            <input type="text" id="nombreMateria" placeholder="Ej: Algoritmos">
+                        </label>
+                        <label>Código
+                            <input type="text" id="codigoMateria" placeholder="Ej: ALG-101">
+                        </label>
+                        <label>Color identificador
+                            <div class="color-caja"><input type="color" id="colorMateria" value="#168c78"><span>Selecciona un color para identificar la materia.</span></div>
+                        </label>
+                    </div>
+                    <div class="acciones-form">
+                        <button class="boton-principal" onclick="guardarMateria()">Guardar</button>
+                        <button class="boton-claro" onclick="cancelarMateria()">Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="titulo-tarjeta">
+                        <div><h2>Listado de materias</h2><p>Consulta y administra tus asignaturas.</p></div>
+                        <div class="buscador pequeno"><span>⌕</span><input type="text" id="buscarMateria" placeholder="Buscar materia..." onkeyup="mostrarMaterias()"></div>
+                    </div>
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead><tr><th>Materia</th><th>Código</th><th>Color</th><th>Acciones</th></tr></thead>
+                            <tbody id="tablaMaterias"></tbody>
+                        </table>
+                    </div>
+                    <p class="mensaje-vacio" id="vacioMaterias">No hay materias para mostrar.<small>Crea una materia nueva o ajusta tu búsqueda.</small></p>
+                    <div class="nota-importante"><span>ⓘ</span><p><strong>Importante:</strong> El color seleccionado se usará en todo el sistema para identificar tareas y eventos relacionados con esta materia.</p></div>
+                </div>
+            </section>
+
+            <section id="seccion-tareas" class="seccion oculto">
+                <div class="encabezado-seccion">
+                    <div><p class="sobretitulo">ORGANIZACIÓN ACADÉMICA</p><h1>Tareas</h1><p class="descripcion">Registra tus actividades y lleva el control de tus entregas.</p></div>
+                    <button class="boton-principal" onclick="mostrarFormularioTarea()">＋ Nueva tarea</button>
+                </div>
+                <div class="tarjeta">
+                    <div class="titulo-tarjeta"><div><h2 id="tituloFormularioTarea">Nueva tarea</h2><p>Agrega los datos de la actividad que debes realizar.</p></div><span class="etiqueta-estado">Modo crear</span></div>
+                    <div class="form-grid">
+                        <label>Nombre de la tarea<input id="nombreTarea" type="text" placeholder="Ej: Taller de cálculo"></label>
+                        <label>Materia<select id="materiaTarea"><option value="">Selecciona una materia</option></select></label>
+                        <label>Fecha de entrega<input id="fechaTarea" type="date"></label>
+                        <label>Descripción<input id="descripcionTarea" type="text" placeholder="Describe brevemente la actividad"></label>
+                    </div>
+                    <div class="acciones-form"><button class="boton-principal" onclick="guardarTarea()">Guardar tarea</button><button class="boton-claro" onclick="limpiarFormularioTarea()">Cancelar</button></div>
+                </div>
+                <div class="tarjeta">
+                    <div class="titulo-tarjeta"><div><h2>Listado de tareas</h2><p>Revisa tus actividades pendientes y completadas.</p></div><div class="buscador pequeno"><span>⌕</span><input id="buscarTarea" placeholder="Buscar tarea..." onkeyup="mostrarTareas()"></div></div>
+                    <div class="tabla-contenedor">
+                        <table><thead><tr><th>Tarea</th><th>Materia</th><th>Fecha de entrega</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaTareas"></tbody></table>
+                    </div>
+                    <p class="mensaje-vacio" id="vacioTareas">No hay tareas para mostrar.<small>Agrega una tarea nueva para comenzar.</small></p>
+                </div>
+            </section>
+
+            <section id="seccion-calendario" class="seccion oculto">
+                <div class="encabezado-seccion">
+                    <div><p class="sobretitulo">ORGANIZACIÓN ACADÉMICA</p><h1>Calendario</h1><p class="descripcion">Visualiza las fechas de entrega de tus actividades.</p></div>
+                </div>
+                <div class="tarjeta">
+                    <div class="titulo-tarjeta calendario-titulo">
+                        <div><h2>Calendario académico</h2><p>Los días con tareas tendrán un indicador de color.</p></div>
+                        <div class="controles-mes"><button class="boton-claro" onclick="cambiarMes(-1)">‹</button><strong id="mesAnio"></strong><button class="boton-claro" onclick="cambiarMes(1)">›</button></div>
+                    </div>
+                    <div class="calendario" id="calendario"></div>
+                    <div class="referencia"><span class="punto-verde"></span> Día con tareas</div>
+                </div>
+                <div class="tarjeta">
+                    <div class="titulo-tarjeta"><div><h2>Actividades del día</h2><p id="fechaElegidaTexto">Selecciona un día del calendario.</p></div></div>
+                    <div id="tareasDia" class="lista-dia"></div>
+                </div>
+            </section>
+        </main>
+        <footer>StudentFlow · Gestor de vida académica</footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
